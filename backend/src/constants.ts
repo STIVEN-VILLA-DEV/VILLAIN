@@ -1,0 +1,84 @@
+
+export const SECURITY = {
+  JWT_EXPIRES_IN: '15m',
+  JWT_REFRESH_EXPIRES_IN: '7d',
+  MAX_SESSIONS_PER_USER: 5,
+  REFRESH_TOKEN_HASH_ALGO: 'sha256' as const,
+
+  RATE_LIMIT_WINDOW_MS: 900_000, 
+  RATE_LIMIT_MAX_REQUESTS: 100,
+  AUTH_RATE_LIMIT_MAX: 10,
+  AUTH_RATE_LIMIT_WINDOW_MS: 900_000, 
+  BEACON_RATE_LIMIT_MAX: 30,
+  BEACON_RATE_LIMIT_WINDOW_MS: 60_000, 
+
+  MAX_FAILED_ATTEMPTS: 10,
+  LOCKOUT_DURATION_MS: 900_000, 
+  BASE_DELAY_MS: 1000,
+
+  MFA_DIGITS: 6,
+  MFA_PERIOD: 30,
+  MFA_ISSUER: 'VILLAIN',
+  MFA_WINDOW: 1, 
+
+
+  PASSWORD_MIN_LENGTH: 8,
+  USERNAME_MIN_LENGTH: 3,
+  USERNAME_MAX_LENGTH: 50,
+  PASSWORD_RESET_TOKEN_EXPIRY_MINUTES: 15,
+  PASSWORD_RESET_RATE_LIMIT_MS: 60_000, // 1 minute between requests
+
+  
+  TOKEN_ID_PREFIX: 'vln_',
+  TOKEN_ID_LENGTH: 10,
+
+  
+  ENCRYPTION_ALGORITHM: 'aes-256-gcm' as const,
+
+  
+  SESSION_EXPIRY_DAYS: 7,
+
+  
+  COOKIE_SAME_SITE: 'lax' as const,
+} as const;
+
+
+export const PAGINATION = {
+  DEFAULT_PAGE: 1,
+  DEFAULT_LIMIT: 20,
+  MAX_LIMIT: 100,
+  TOKEN_STATS_LIMIT: 5,
+  ACTIVATIONS_DEFAULT_LIMIT: 50,
+} as const;
+
+
+export const REQUEST_LIMITS = {
+  BODY_JSON: '10kb',
+  URL_ENCODED: '10kb',
+  MAX_STRING_LENGTH: 10_000,
+  MAX_HEADERS_LENGTH: 500,
+} as const;
+
+
+export const LOG_FILES = {
+  ERROR: 'error.log',
+  COMBINED: 'combined.log',
+  SECURITY: 'security.log',
+} as const;
+
+export const HTTP = {
+  OK: 200,
+  CREATED: 201,
+  BAD_REQUEST: 400,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  TOO_MANY_REQUESTS: 429,
+  INTERNAL_SERVER_ERROR: 500,
+} as const;
+
+
+export const CACHE_HEADERS = {
+  NO_STORE: 'no-store, no-cache, must-revalidate, max-age=0',
+  NO_CACHE: 'no-cache',
+} as const;
